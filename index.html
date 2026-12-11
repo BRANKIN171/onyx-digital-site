@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Onyx Digital — Soluções de Software &amp; Automação</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0c0c0e;
+      --card: #131316;
+      --border: #25252b;
+      --text: #f4f4f6;
+      --muted: #8d8d98;
+      --accent: #ffffff;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    header {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 28px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border);
+    }
+    .brand { font-weight: 700; font-size: 1.1rem; letter-spacing: 0.08em; }
+    .badge {
+      font-size: 0.78rem;
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 999px;
+    }
+    main { max-width: 1100px; margin: 0 auto; padding: 72px 24px; }
+    .hero { max-width: 680px; margin-bottom: 64px; }
+    .hero h1 { font-size: 2.6rem; line-height: 1.15; margin-bottom: 18px; }
+    .hero p { color: var(--muted); font-size: 1.05rem; margin-bottom: 28px; }
+    .btn {
+      display: inline-block;
+      background: var(--accent);
+      color: #0c0c0e;
+      font-weight: 600;
+      padding: 12px 24px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-size: 0.95rem;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 26px;
+    }
+    .card h3 { font-size: 1.05rem; margin-bottom: 10px; }
+    .card p { color: var(--muted); font-size: 0.9rem; margin-bottom: 16px; }
+    .price { font-size: 1.35rem; font-weight: 700; }
+    footer {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 28px 24px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.85rem;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">ONYX DIGITAL</div>
+    <div class="badge">Software &amp; Licenciamento</div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1>Ferramentas digitais de alta performance com entrega instantânea.</h1>
+      <p>Desenvolvimento de utilitários, automação e sistemas de licenciamento seguro para desktop com suporte dedicado via Discord.</p>
+      <a class="btn" href="#planos">Ver Planos</a>
+    </section>
+
+    <section id="planos" class="grid">
+      <div class="card">
+        <h3>Licença 7 Dias</h3>
+        <p>Acesso completo com ativação imediata e vínculo de dispositivo.</p>
+        <div class="price">A partir de R$ 29,90</div>
+      </div>
+      <div class="card">
+        <h3>Licença 15 Dias</h3>
+        <p>Ideal para uso contínuo com atualizações automáticas incluídas.</p>
+        <div class="price">A partir de R$ 49,90</div>
+      </div>
+      <div class="card">
+        <h3>Licença 30 Dias</h3>
+        <p>Plano mensal completo com suporte prioritário e renovação flexível.</p>
+        <div class="price">A partir de R$ 79,90</div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>Onyx Digital — Soluções em Software</span>
+    <span>Contato &amp; Suporte: suporte@onyxdigital.app</span>
+  </footer>
+</body>
+</html>
