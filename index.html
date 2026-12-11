@@ -34,7 +34,17 @@
       align-items: center;
       border-bottom: 1px solid var(--border);
     }
-    .brand { font-weight: 800; font-size: 1.2rem; letter-spacing: 0.14em; }
+    .brand { display: flex; align-items: center; gap: 12px; font-weight: 800; font-size: 1.2rem; letter-spacing: 0.14em; }
+    .logo-pulse {
+      width: 34px;
+      height: 34px;
+      object-fit: contain;
+      animation: psicoPulse 2.4s ease-in-out infinite;
+    }
+    @keyframes psicoPulse {
+      0%, 100% { opacity: 0.65; transform: scale(0.97); filter: drop-shadow(0 0 4px rgba(255,255,255,0.2)); }
+      50% { opacity: 1; transform: scale(1.04); filter: drop-shadow(0 0 12px rgba(255,255,255,0.55)); }
+    }
     .status {
       display: inline-flex;
       align-items: center;
@@ -128,7 +138,7 @@
 </head>
 <body>
   <nav>
-    <div class="brand">PSICOS</div>
+    <div class="brand"><img class="logo-pulse" src="./psico-logo.png" alt="PSICOS" /><span>PSICOS</span></div>
     <div class="status"><span class="dot"></span> SISTEMAS ONLINE</div>
   </nav>
 
