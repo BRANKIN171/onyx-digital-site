@@ -3,78 +3,122 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Onyx Digital — Soluções de Software &amp; Automação</title>
+  <title>PSICOS — Software &amp; Utilitários</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #0c0c0e;
-      --card: #131316;
-      --border: #25252b;
-      --text: #f4f4f6;
-      --muted: #8d8d98;
+      --bg: #070709;
+      --surface: #0f0f13;
+      --border: #1f1f26;
+      --text: #f5f5f7;
+      --muted: #8a8a96;
       --accent: #ffffff;
+      --online: #2ee66b;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: 'Montserrat', sans-serif;
-      background: var(--bg);
+      background: radial-gradient(circle at 50% 0%, #17171f 0%, var(--bg) 55%);
       color: var(--text);
       line-height: 1.6;
+      min-height: 100vh;
     }
-    header {
-      max-width: 1100px;
+    nav {
+      max-width: 1120px;
       margin: 0 auto;
-      padding: 28px 24px;
+      padding: 24px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       border-bottom: 1px solid var(--border);
     }
-    .brand { font-weight: 700; font-size: 1.1rem; letter-spacing: 0.08em; }
-    .badge {
+    .brand { font-weight: 800; font-size: 1.2rem; letter-spacing: 0.14em; }
+    .status {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
       font-size: 0.78rem;
+      font-weight: 600;
       color: var(--muted);
       border: 1px solid var(--border);
-      padding: 6px 12px;
+      background: var(--surface);
+      padding: 7px 14px;
       border-radius: 999px;
     }
-    main { max-width: 1100px; margin: 0 auto; padding: 72px 24px; }
-    .hero { max-width: 680px; margin-bottom: 64px; }
-    .hero h1 { font-size: 2.6rem; line-height: 1.15; margin-bottom: 18px; }
-    .hero p { color: var(--muted); font-size: 1.05rem; margin-bottom: 28px; }
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--online);
+      box-shadow: 0 0 10px var(--online);
+    }
+    main { max-width: 1120px; margin: 0 auto; padding: 80px 24px; }
+    .hero { text-align: center; max-width: 720px; margin: 0 auto 72px; }
+    .hero h1 { font-size: 3rem; font-weight: 800; line-height: 1.1; letter-spacing: -0.02em; margin-bottom: 18px; }
+    .hero p { color: var(--muted); font-size: 1.05rem; margin-bottom: 32px; }
+    .cta-row { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
     .btn {
-      display: inline-block;
       background: var(--accent);
-      color: #0c0c0e;
-      font-weight: 600;
-      padding: 12px 24px;
+      color: #070709;
+      font-weight: 700;
+      padding: 13px 28px;
       border-radius: 8px;
       text-decoration: none;
-      font-size: 0.95rem;
+      font-size: 0.92rem;
+    }
+    .btn-ghost {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+      font-weight: 600;
+      padding: 13px 28px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-size: 0.92rem;
     }
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 20px;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 22px;
     }
     .card {
-      background: var(--card);
+      background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 26px;
+      border-radius: 14px;
+      padding: 30px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
     }
-    .card h3 { font-size: 1.05rem; margin-bottom: 10px; }
-    .card p { color: var(--muted); font-size: 0.9rem; margin-bottom: 16px; }
-    .price { font-size: 1.35rem; font-weight: 700; }
+    .tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+    .card h3 { font-size: 1.25rem; font-weight: 700; margin-bottom: 10px; }
+    .card p { color: var(--muted); font-size: 0.9rem; margin-bottom: 22px; }
+    .plans {
+      border-top: 1px solid var(--border);
+      padding-top: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 0.88rem;
+    }
+    .plan-row { display: flex; justify-content: space-between; }
+    .plan-row strong { color: var(--accent); }
     footer {
-      max-width: 1100px;
+      max-width: 1120px;
       margin: 0 auto;
       padding: 28px 24px;
       border-top: 1px solid var(--border);
       color: var(--muted);
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       display: flex;
       justify-content: space-between;
       flex-wrap: wrap;
@@ -83,40 +127,67 @@
   </style>
 </head>
 <body>
-  <header>
-    <div class="brand">ONYX DIGITAL</div>
-    <div class="badge">Software &amp; Licenciamento</div>
-  </header>
+  <nav>
+    <div class="brand">PSICOS</div>
+    <div class="status"><span class="dot"></span> SISTEMAS ONLINE</div>
+  </nav>
 
   <main>
     <section class="hero">
-      <h1>Ferramentas digitais de alta performance com entrega instantânea.</h1>
-      <p>Desenvolvimento de utilitários, automação e sistemas de licenciamento seguro para desktop com suporte dedicado via Discord.</p>
-      <a class="btn" href="#planos">Ver Planos</a>
+      <h1>Performance, discrição e controle total.</h1>
+      <p>Ecossistema PSICOS com loader dedicado, autenticação por HWID, entrega automática via Discord e suporte em tempo real.</p>
+      <div class="cta-row">
+        <a class="btn" href="#produtos">Ver Produtos</a>
+        <a class="btn-ghost" href="#suporte">Suporte Discord</a>
+      </div>
     </section>
 
-    <section id="planos" class="grid">
+    <section id="produtos" class="grid">
       <div class="card">
-        <h3>Licença 7 Dias</h3>
-        <p>Acesso completo com ativação imediata e vínculo de dispositivo.</p>
-        <div class="price">A partir de R$ 29,90</div>
+        <div>
+          <div class="tag">FiveM</div>
+          <h3>PSICOS FiveM</h3>
+          <p>Menu externo com Stream Proof nativo, ESP, Aim Assist e loader sincronizado com seu tema.</p>
+        </div>
+        <div class="plans">
+          <div class="plan-row"><span>7 Dias</span><strong>R$ 34,90</strong></div>
+          <div class="plan-row"><span>15 Dias</span><strong>R$ 59,90</strong></div>
+          <div class="plan-row"><span>30 Dias</span><strong>R$ 99,90</strong></div>
+        </div>
       </div>
+
       <div class="card">
-        <h3>Licença 15 Dias</h3>
-        <p>Ideal para uso contínuo com atualizações automáticas incluídas.</p>
-        <div class="price">A partir de R$ 49,90</div>
+        <div>
+          <div class="tag">HWID &amp; Limpeza</div>
+          <h3>PSICOS Spoofer</h3>
+          <p>Engine de spoofing via terminal com limpeza de rastros, serial checker e rollback seguro.</p>
+        </div>
+        <div class="plans">
+          <div class="plan-row"><span>1 Hora</span><strong>R$ 14,90</strong></div>
+          <div class="plan-row"><span>7 Dias</span><strong>R$ 39,90</strong></div>
+          <div class="plan-row"><span>15 Dias</span><strong>R$ 69,90</strong></div>
+          <div class="plan-row"><span>30 Dias</span><strong>R$ 119,90</strong></div>
+        </div>
       </div>
+
       <div class="card">
-        <h3>Licença 30 Dias</h3>
-        <p>Plano mensal completo com suporte prioritário e renovação flexível.</p>
-        <div class="price">A partir de R$ 79,90</div>
+        <div>
+          <div class="tag">Roblox</div>
+          <h3>PSICOS External</h3>
+          <p>Distribuição protegida com conta vinculada, atualização automática e painel completo.</p>
+        </div>
+        <div class="plans">
+          <div class="plan-row"><span>7 Dias</span><strong>R$ 29,90</strong></div>
+          <div class="plan-row"><span>15 Dias</span><strong>R$ 49,90</strong></div>
+          <div class="plan-row"><span>30 Dias</span><strong>R$ 79,90</strong></div>
+        </div>
       </div>
     </section>
   </main>
 
-  <footer>
-    <span>Onyx Digital — Soluções em Software</span>
-    <span>Contato &amp; Suporte: suporte@onyxdigital.app</span>
+  <footer id="suporte">
+    <span>PSICOS © 2026 — Onyx Digital</span>
+    <span>Atendimento &amp; Keys: Discord Oficial</span>
   </footer>
 </body>
 </html>
