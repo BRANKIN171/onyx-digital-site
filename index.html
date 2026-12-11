@@ -3,58 +3,91 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PSICOS — Software &amp; Utilitários</title>
+  <title>PSICOS — Ecossistema de Software &amp; Utilitários</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #070709;
-      --surface: #0f0f13;
-      --border: #1f1f26;
+      --bg: #060608;
+      --surface: #0d0d11;
+      --surface-2: #14141a;
+      --border: #1e1e26;
+      --border-hover: #343442;
       --text: #f5f5f7;
-      --muted: #8a8a96;
+      --muted: #8a8a98;
       --accent: #ffffff;
       --online: #2ee66b;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
     body {
       font-family: 'Montserrat', sans-serif;
-      background: radial-gradient(circle at 50% 0%, #17171f 0%, var(--bg) 55%);
+      background:
+        radial-gradient(ellipse 80% 45% at 50% -10%, rgba(255, 255, 255, 0.07), transparent 65%),
+        var(--bg);
       color: var(--text);
       line-height: 1.6;
-      min-height: 100vh;
+      overflow-x: hidden;
     }
-    nav {
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: 24px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
+    a { color: inherit; text-decoration: none; }
+
+    /* Navbar */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(14px);
+      background: rgba(6, 6, 8, 0.78);
       border-bottom: 1px solid var(--border);
     }
-    .brand { display: flex; align-items: center; gap: 12px; font-weight: 800; font-size: 1.2rem; letter-spacing: 0.14em; }
+    .nav-inner {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 18px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 800;
+      font-size: 1.15rem;
+      letter-spacing: 0.16em;
+    }
     .logo-pulse {
       width: 34px;
       height: 34px;
       object-fit: contain;
-      animation: psicoPulse 2.4s ease-in-out infinite;
+      animation: psicoPulse 2.6s ease-in-out infinite;
     }
     @keyframes psicoPulse {
-      0%, 100% { opacity: 0.65; transform: scale(0.97); filter: drop-shadow(0 0 4px rgba(255,255,255,0.2)); }
-      50% { opacity: 1; transform: scale(1.04); filter: drop-shadow(0 0 12px rgba(255,255,255,0.55)); }
+      0%, 100% { opacity: 0.65; transform: scale(0.96); filter: drop-shadow(0 0 4px rgba(255,255,255,0.2)); }
+      50% { opacity: 1; transform: scale(1.05); filter: drop-shadow(0 0 14px rgba(255,255,255,0.6)); }
     }
-    .status {
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .nav-links a:hover { color: var(--text); }
+    .status-pill {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      font-size: 0.78rem;
-      font-weight: 600;
-      color: var(--muted);
-      border: 1px solid var(--border);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: var(--text);
       background: var(--surface);
-      padding: 7px 14px;
+      border: 1px solid var(--border);
+      padding: 8px 14px;
       border-radius: 999px;
     }
     .dot {
@@ -63,141 +96,408 @@
       border-radius: 50%;
       background: var(--online);
       box-shadow: 0 0 10px var(--online);
+      animation: blink 1.8s ease-in-out infinite;
     }
-    main { max-width: 1120px; margin: 0 auto; padding: 80px 24px; }
-    .hero { text-align: center; max-width: 720px; margin: 0 auto 72px; }
-    .hero h1 { font-size: 3rem; font-weight: 800; line-height: 1.1; letter-spacing: -0.02em; margin-bottom: 18px; }
-    .hero p { color: var(--muted); font-size: 1.05rem; margin-bottom: 32px; }
-    .cta-row { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
-    .btn {
-      background: var(--accent);
-      color: #070709;
+    @keyframes blink {
+      0%, 100% { opacity: 0.45; }
+      50% { opacity: 1; }
+    }
+
+    /* Container */
+    .container { max-width: 1160px; margin: 0 auto; padding: 0 24px; }
+
+    /* Hero */
+    .hero {
+      text-align: center;
+      padding: 96px 0 72px;
+      max-width: 780px;
+      margin: 0 auto;
+    }
+    .hero-logo {
+      width: 68px;
+      height: 68px;
+      object-fit: contain;
+      margin-bottom: 24px;
+      animation: psicoPulse 2.6s ease-in-out infinite;
+    }
+    .hero-eyebrow {
+      display: inline-block;
+      font-size: 0.72rem;
       font-weight: 700;
-      padding: 13px 28px;
-      border-radius: 8px;
-      text-decoration: none;
-      font-size: 0.92rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 22px;
     }
+    .hero h1 {
+      font-size: clamp(2.2rem, 5vw, 3.6rem);
+      font-weight: 900;
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      margin-bottom: 20px;
+    }
+    .hero p {
+      color: var(--muted);
+      font-size: 1.05rem;
+      max-width: 600px;
+      margin: 0 auto 36px;
+    }
+    .cta-row {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: var(--accent);
+      color: #060608;
+      font-weight: 700;
+      font-size: 0.9rem;
+      padding: 14px 28px;
+      border-radius: 10px;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+    .btn:hover { transform: translateY(-1px); opacity: 0.92; }
     .btn-ghost {
-      background: transparent;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--surface);
       color: var(--text);
       border: 1px solid var(--border);
       font-weight: 600;
-      padding: 13px 28px;
-      border-radius: 8px;
-      text-decoration: none;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
+      padding: 14px 28px;
+      border-radius: 10px;
+      transition: border-color 0.15s ease;
     }
-    .grid {
+    .btn-ghost:hover { border-color: var(--border-hover); }
+
+    /* Stats strip */
+    .stats {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 22px;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 16px;
+      margin-bottom: 84px;
     }
-    .card {
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      text-align: center;
+    }
+    .stat-card strong { display: block; font-size: 1.35rem; font-weight: 800; margin-bottom: 4px; }
+    .stat-card span { font-size: 0.78rem; color: var(--muted); font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; }
+
+    /* Section headers */
+    .section-head {
+      text-align: center;
+      max-width: 620px;
+      margin: 0 auto 44px;
+    }
+    .section-head h2 { font-size: 2rem; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 10px; }
+    .section-head p { color: var(--muted); font-size: 0.95rem; }
+
+    /* Features */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 18px;
+      margin-bottom: 96px;
+    }
+    .feature {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 30px;
+      padding: 26px;
+    }
+    .feature-num {
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: var(--muted);
+      letter-spacing: 0.12em;
+      margin-bottom: 12px;
+    }
+    .feature h3 { font-size: 1.05rem; font-weight: 700; margin-bottom: 8px; }
+    .feature p { color: var(--muted); font-size: 0.88rem; }
+
+    /* Products */
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 22px;
+      margin-bottom: 96px;
+    }
+    .product-card {
+      background: linear-gradient(180deg, var(--surface-2) 0%, var(--surface) 100%);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 32px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+    .product-card:hover {
+      border-color: var(--border-hover);
+      transform: translateY(-3px);
+    }
+    .product-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
     }
     .tag {
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 4px 10px;
+      border-radius: 6px;
+    }
+    .online-mini {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
       font-size: 0.72rem;
       font-weight: 700;
-      letter-spacing: 0.08em;
-      color: var(--muted);
-      text-transform: uppercase;
-      margin-bottom: 10px;
+      color: var(--online);
     }
-    .card h3 { font-size: 1.25rem; font-weight: 700; margin-bottom: 10px; }
-    .card p { color: var(--muted); font-size: 0.9rem; margin-bottom: 22px; }
+    .product-card h3 { font-size: 1.35rem; font-weight: 800; margin-bottom: 10px; }
+    .product-card p { color: var(--muted); font-size: 0.9rem; margin-bottom: 24px; }
     .plans {
       border-top: 1px solid var(--border);
-      padding-top: 16px;
+      padding-top: 18px;
+      margin-bottom: 24px;
       display: flex;
       flex-direction: column;
-      gap: 8px;
-      font-size: 0.88rem;
+      gap: 10px;
+      font-size: 0.9rem;
     }
-    .plan-row { display: flex; justify-content: space-between; }
-    .plan-row strong { color: var(--accent); }
-    footer {
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: 28px 24px;
-      border-top: 1px solid var(--border);
-      color: var(--muted);
-      font-size: 0.82rem;
+    .plan-row {
       display: flex;
       justify-content: space-between;
-      flex-wrap: wrap;
+      align-items: center;
+      padding: 8px 12px;
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid rgba(255, 255, 255, 0.04);
+      border-radius: 8px;
+    }
+    .plan-row strong { font-weight: 700; color: var(--accent); }
+    .card-btn { width: 100%; }
+
+    /* FAQ */
+    .faq-list {
+      max-width: 760px;
+      margin: 0 auto 96px;
+      display: flex;
+      flex-direction: column;
       gap: 12px;
+    }
+    details {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 22px;
+    }
+    summary {
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 0.95rem;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    summary::after { content: "+"; color: var(--muted); font-size: 1.2rem; }
+    details[open] summary::after { content: "−"; color: var(--text); }
+    details p { color: var(--muted); font-size: 0.88rem; margin-top: 12px; }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 32px 0;
+      color: var(--muted);
+      font-size: 0.82rem;
+    }
+    .footer-inner {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 0 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+    @media (max-width: 720px) {
+      .nav-links { display: none; }
     }
   </style>
 </head>
 <body>
-  <nav>
-    <div class="brand"><img class="logo-pulse" src="./psico-logo.png" alt="PSICOS" /><span>PSICOS</span></div>
-    <div class="status"><span class="dot"></span> SISTEMAS ONLINE</div>
-  </nav>
+  <header>
+    <div class="nav-inner">
+      <a class="brand" href="#">
+        <img class="logo-pulse" src="./psico-logo.png" alt="PSICOS" />
+        <span>PSICOS</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#recursos">Recursos</a>
+        <a href="#produtos">Produtos</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <div class="status-pill"><span class="dot"></span> ONLINE</div>
+    </div>
+  </header>
 
-  <main>
+  <main class="container">
     <section class="hero">
-      <h1>Performance, discrição e controle total.</h1>
-      <p>Ecossistema PSICOS com loader dedicado, autenticação por HWID, entrega automática via Discord e suporte em tempo real.</p>
+      <img class="hero-logo" src="./psico-logo.png" alt="PSICOS Logo" />
+      <div><span class="hero-eyebrow">Onyx Digital • Entrega Instantânea</span></div>
+      <h1>Controle total.<br />Discrição absoluta.</h1>
+      <p>Ecossistema PSICOS com loader dedicado, Stream Proof nativo, autenticação vinculada ao HWID e ativação imediata via Discord e Pix.</p>
       <div class="cta-row">
-        <a class="btn" href="#produtos">Ver Produtos</a>
-        <a class="btn-ghost" href="#suporte">Suporte Discord</a>
+        <a class="btn" href="#produtos">Escolher Plano</a>
+        <a class="btn-ghost" href="#faq">Como Funciona</a>
       </div>
     </section>
 
-    <section id="produtos" class="grid">
-      <div class="card">
-        <div>
-          <div class="tag">FiveM</div>
-          <h3>PSICOS FiveM</h3>
-          <p>Menu externo com Stream Proof nativo, ESP, Aim Assist e loader sincronizado com seu tema.</p>
+    <section class="stats">
+      <div class="stat-card"><strong>5 Builds</strong><span>b2802 até b3407</span></div>
+      <div class="stat-card"><strong>Stream Proof</strong><span>Invisível em captura</span></div>
+      <div class="stat-card"><strong>HWID Lock</strong><span>Licença protegida</span></div>
+      <div class="stat-card"><strong>Pix &amp; Cartão</strong><span>Liberação automática</span></div>
+    </section>
+
+    <section id="recursos">
+      <div class="section-head">
+        <h2>Feito para voar baixo</h2>
+        <p>Arquitetura limpa, binários compactos e tema sincronizado em todo o ecossistema.</p>
+      </div>
+      <div class="features-grid">
+        <div class="feature">
+          <div class="feature-num">01 / LOADER</div>
+          <h3>Autenticação Integrada</h3>
+          <p>Login sincronizado com sua conta do Discord e chave única vinculada ao dispositivo.</p>
         </div>
-        <div class="plans">
-          <div class="plan-row"><span>7 Dias</span><strong>R$ 34,90</strong></div>
-          <div class="plan-row"><span>15 Dias</span><strong>R$ 59,90</strong></div>
-          <div class="plan-row"><span>30 Dias</span><strong>R$ 99,90</strong></div>
+        <div class="feature">
+          <div class="feature-num">02 / PRIVACIDADE</div>
+          <h3>Stream Proof Real</h3>
+          <p>Ative ou desative direto no menu com proteção nativa contra gravação e transmissão.</p>
+        </div>
+        <div class="feature">
+          <div class="feature-num">03 / ENTREGA</div>
+          <h3>Automação via Discord</h3>
+          <p>Compre pelo bot com Pix ou Cartão, resgate sua key na hora e registre sua conta em segundos.</p>
+        </div>
+        <div class="feature">
+          <div class="feature-num">04 / SUPORTE</div>
+          <h3>Atualizações Constantes</h3>
+          <p>Compatibilidade contínua com as principais builds e reset de HWID sob demanda.</p>
         </div>
       </div>
+    </section>
 
-      <div class="card">
-        <div>
-          <div class="tag">HWID &amp; Limpeza</div>
-          <h3>PSICOS Spoofer</h3>
-          <p>Engine de spoofing via terminal com limpeza de rastros, serial checker e rollback seguro.</p>
+    <section id="produtos">
+      <div class="section-head">
+        <h2>Produtos &amp; Planos</h2>
+        <p>Cada produto possui licença independente. Escolha o plano ideal para você.</p>
+      </div>
+      <div class="products-grid">
+        <div class="product-card">
+          <div>
+            <div class="product-top">
+              <span class="tag">FiveM</span>
+              <span class="online-mini"><span class="dot"></span> ONLINE</span>
+            </div>
+            <h3>PSICOS FiveM</h3>
+            <p>Menu externo com Stream Proof, ESP, Aim Assist e loader com injetor integrado para builds b2802–b3407.</p>
+            <div class="plans">
+              <div class="plan-row"><span>7 Dias</span><strong>R$ 34,90</strong></div>
+              <div class="plan-row"><span>15 Dias</span><strong>R$ 59,90</strong></div>
+              <div class="plan-row"><span>30 Dias</span><strong>R$ 99,90</strong></div>
+            </div>
+          </div>
+          <a class="btn card-btn" href="#faq">Comprar via Discord</a>
         </div>
-        <div class="plans">
-          <div class="plan-row"><span>1 Hora</span><strong>R$ 14,90</strong></div>
-          <div class="plan-row"><span>7 Dias</span><strong>R$ 39,90</strong></div>
-          <div class="plan-row"><span>15 Dias</span><strong>R$ 69,90</strong></div>
-          <div class="plan-row"><span>30 Dias</span><strong>R$ 119,90</strong></div>
+
+        <div class="product-card">
+          <div>
+            <div class="product-top">
+              <span class="tag">HWID &amp; Cleaner</span>
+              <span class="online-mini"><span class="dot"></span> ONLINE</span>
+            </div>
+            <h3>PSICOS Spoofer</h3>
+            <p>Spoofer 100% via terminal com Serial Checker, limpeza profunda de rastros e Rollback seguro.</p>
+            <div class="plans">
+              <div class="plan-row"><span>1 Hora</span><strong>R$ 14,90</strong></div>
+              <div class="plan-row"><span>7 Dias</span><strong>R$ 39,90</strong></div>
+              <div class="plan-row"><span>15 Dias</span><strong>R$ 69,90</strong></div>
+              <div class="plan-row"><span>30 Dias</span><strong>R$ 119,90</strong></div>
+            </div>
+          </div>
+          <a class="btn card-btn" href="#faq">Comprar via Discord</a>
+        </div>
+
+        <div class="product-card">
+          <div>
+            <div class="product-top">
+              <span class="tag">Roblox</span>
+              <span class="online-mini"><span class="dot"></span> ONLINE</span>
+            </div>
+            <h3>PSICOS External</h3>
+            <p>External protegido com painel dedicado, atualização automática e autenticação vinculada.</p>
+            <div class="plans">
+              <div class="plan-row"><span>7 Dias</span><strong>R$ 29,90</strong></div>
+              <div class="plan-row"><span>15 Dias</span><strong>R$ 49,90</strong></div>
+              <div class="plan-row"><span>30 Dias</span><strong>R$ 79,90</strong></div>
+            </div>
+          </div>
+          <a class="btn card-btn" href="#faq">Comprar via Discord</a>
         </div>
       </div>
+    </section>
 
-      <div class="card">
-        <div>
-          <div class="tag">Roblox</div>
-          <h3>PSICOS External</h3>
-          <p>Distribuição protegida com conta vinculada, atualização automática e painel completo.</p>
-        </div>
-        <div class="plans">
-          <div class="plan-row"><span>7 Dias</span><strong>R$ 29,90</strong></div>
-          <div class="plan-row"><span>15 Dias</span><strong>R$ 49,90</strong></div>
-          <div class="plan-row"><span>30 Dias</span><strong>R$ 79,90</strong></div>
-        </div>
+    <section id="faq">
+      <div class="section-head">
+        <h2>Perguntas Frequentes</h2>
+        <p>Como comprar, registrar e ativar sua licença.</p>
+      </div>
+      <div class="faq-list">
+        <details open>
+          <summary>Como recebo minha key após o pagamento?</summary>
+          <p>Use o comando <strong>/comprar</strong> no nosso bot do Discord, conclua o pagamento via Pix ou Cartão e clique em <strong>Já paguei — Resgatar Key</strong> para receber sua chave na hora.</p>
+        </details>
+        <details>
+          <summary>Preciso criar conta antes de abrir o loader?</summary>
+          <p>Sim. Após resgatar a key, use <strong>/register usuario senha key</strong> no Discord. No primeiro acesso ao loader, informe seu usuário, senha e key; nos próximos, basta usuário e senha.</p>
+        </details>
+        <details>
+          <summary>As keys funcionam em todos os produtos?</summary>
+          <p>Não. Cada produto (FiveM, Spoofer e Roblox) possui licenciamento independente e vínculo individual de HWID.</p>
+        </details>
       </div>
     </section>
   </main>
 
-  <footer id="suporte">
-    <span>PSICOS © 2026 — Onyx Digital</span>
-    <span>Atendimento &amp; Keys: Discord Oficial</span>
+  <footer>
+    <div class="footer-inner">
+      <span>PSICOS © 2026 — Onyx Digital</span>
+      <span>Pagamentos processados com segurança via Stripe • Suporte via Discord</span>
+    </div>
   </footer>
 </body>
 </html>
