@@ -30,6 +30,22 @@
       line-height: 1.6;
       overflow-x: hidden;
     }
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .hero-anim {
+      animation: heroFadeUp 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    @keyframes heroFadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
     a { color: inherit; text-decoration: none; }
 
     /* Navbar */
@@ -249,7 +265,8 @@
     }
     .product-card:hover {
       border-color: var(--border-hover);
-      transform: translateY(-3px);
+      transform: translateY(-4px);
+      box-shadow: 0 12px 36px rgba(255, 255, 255, 0.04);
     }
     .product-top {
       display: flex;
@@ -364,7 +381,7 @@
   </header>
 
   <main class="container">
-    <section class="hero">
+    <section class="hero hero-anim">
       <img class="hero-logo" src="./psico-logo.png" alt="PSICOS Logo" />
       <div><span class="hero-eyebrow">Onyx Digital • Entrega Instantânea</span></div>
       <h1>Controle total.<br />Discrição absoluta.</h1>
@@ -499,5 +516,21 @@
       <span>Pagamentos processados com segurança via Stripe • Suporte via Discord</span>
     </div>
   </footer>
+  <script>
+    const targets = document.querySelectorAll('.stat-card, .feature, .product-card, details');
+    targets.forEach((el, i) => {
+      el.classList.add('reveal');
+      el.style.transitionDelay = `${(i % 4) * 75}ms`;
+    });
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    targets.forEach((el) => io.observe(el));
+  </script>
 </body>
 </html>
