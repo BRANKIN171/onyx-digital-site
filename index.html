@@ -61,9 +61,9 @@
       max-width: 1160px;
       margin: 0 auto;
       padding: 18px 24px;
-      display: flex;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
       align-items: center;
-      justify-content: space-between;
       gap: 20px;
     }
     .brand {
@@ -94,6 +94,7 @@
     }
     .nav-links a:hover { color: var(--text); }
     .status-pill {
+      justify-self: end;
       display: inline-flex;
       align-items: center;
       gap: 8px;
