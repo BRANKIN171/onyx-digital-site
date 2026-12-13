@@ -285,6 +285,28 @@
       padding: 4px 10px;
       border-radius: 6px;
     }
+    .update-mini {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #f0b232;
+    }
+    .dot-update {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #f0b232;
+      box-shadow: 0 0 10px #f0b232;
+    }
+    .btn-disabled {
+      background: var(--surface-2);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      pointer-events: none;
+      cursor: not-allowed;
+    }
     .online-mini {
       display: inline-flex;
       align-items: center;
@@ -474,7 +496,7 @@
           <div>
             <div class="product-top">
               <span class="tag">Roblox External</span>
-              <span class="online-mini"><span class="dot"></span> ONLINE</span>
+              <span class="update-mini"><span class="dot-update"></span> EM UPDATE</span>
             </div>
             <h3>PSICOS Roblox</h3>
             <p>External para Roblox focado em discrição total e baixa detecção, com painel dedicado, atualização automática e autenticação vinculada.</p>
@@ -484,7 +506,7 @@
               <div class="plan-row"><span>30 Dias</span><strong>R$ 39,90</strong></div>
             </div>
           </div>
-          <a class="btn card-btn" href="#faq">Comprar via Discord</a>
+          <a class="btn btn-disabled card-btn" href="#produtos">Em Atualização</a>
         </div>
       </div>
     </section>
