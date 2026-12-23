@@ -60,7 +60,7 @@
     }
     .nav { display: flex; align-items: center; justify-content: space-between; height: 66px; gap: 20px; }
     .brand { display: flex; align-items: center; gap: 11px; }
-    .brand img { width: 30px; height: 30px; object-fit: contain; animation: navGlow 3s ease-in-out infinite; }
+    .brand img { width: 30px; height: 30px; object-fit: contain; animation: navGlow 2.6s ease-in-out infinite; }
     .brand span { font-weight: 800; font-size: 1.05rem; letter-spacing: 0.2em; }
     .nav-links { display: flex; align-items: center; gap: 30px; font-size: 0.86rem; font-weight: 600; color: var(--muted); }
     .nav-links a { transition: color 0.15s; }
@@ -104,12 +104,12 @@
     .hero > * { position: relative; z-index: 1; }
     .hero-mark {
       width: 116px; height: 116px; object-fit: contain; margin: 0 auto 26px;
-      animation: heroRise 0.8s var(--ease) both, psicoPulse 3s ease-in-out 0.8s infinite;
+      animation: heroRise 0.8s var(--ease) both, psicoPulse 2.6s ease-in-out 0.8s infinite;
     }
-    /* Pulse oficial do menu (LogoPulse.hpp): período 3s, opacidade 0.82→1, escala 1→1.04 + glow */
+    /* Pulse do logo — como no site antigo + LogoPulse.hpp (roda sempre, independente do "reduzir movimento" do SO) */
     @keyframes psicoPulse {
-      0%, 100% { opacity: 0.82; transform: scale(1); filter: drop-shadow(0 0 10px rgba(210, 224, 245, 0.22)); }
-      50% { opacity: 1; transform: scale(1.04); filter: drop-shadow(0 0 26px rgba(210, 224, 245, 0.5)); }
+      0%, 100% { opacity: 0.68; transform: scale(0.975); filter: drop-shadow(0 0 5px rgba(210, 224, 245, 0.22)); }
+      50% { opacity: 1; transform: scale(1.05); filter: drop-shadow(0 0 20px rgba(210, 224, 245, 0.52)); }
     }
     @keyframes navGlow {
       0%, 100% { opacity: 0.8; filter: drop-shadow(0 0 4px rgba(210, 224, 245, 0.2)); }
@@ -239,7 +239,7 @@
       text-align: center; border: 1px solid var(--border); border-radius: 22px; padding: 64px 40px;
       background: radial-gradient(ellipse 80% 120% at 50% 0%, rgba(255,255,255,0.04), transparent 62%), var(--surface);
     }
-    .final img { width: 66px; height: 66px; margin: 0 auto 22px; animation: psicoPulse 3s ease-in-out infinite; }
+    .final img { width: 66px; height: 66px; margin: 0 auto 22px; animation: psicoPulse 2.6s ease-in-out infinite; }
     .final h2 { font-size: clamp(1.9rem, 4vw, 2.8rem); font-weight: 900; letter-spacing: -0.03em; line-height: 1; margin-bottom: 15px; }
     .final p { color: var(--muted); font-size: 1.02rem; max-width: 44ch; margin: 0 auto 30px; }
     .final .cta-row { justify-content: center; }
@@ -274,11 +274,6 @@
       .hero { padding: 72px 0 60px; }
       .block { padding: 10px 0 70px; }
       .final { padding: 46px 22px; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { animation: none !important; transition: none !important; }
-      .reveal { opacity: 1; transform: none; }
-      html { scroll-behavior: auto; }
     }
   </style>
 </head>
