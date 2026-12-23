@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1254" height="1254" viewBox="0 0 1254 1254">
+<title>PSICOS — Frente</title>
+<defs>
+<linearGradient id="metal" x1="0" y1="0" x2="1" y2="0.2"><stop offset="0.0000" stop-color="#667588"/><stop offset="0.1111" stop-color="#dde5f0"/><stop offset="0.2222" stop-color="#ffffff"/><stop offset="0.3333" stop-color="#9ca8b8"/><stop offset="0.4444" stop-color="#515e72"/><stop offset="0.5556" stop-color="#ffffff"/><stop offset="0.6667" stop-color="#ffffff"/><stop offset="0.7778" stop-color="#acb7c9"/><stop offset="0.8889" stop-color="#475264"/><stop offset="1.0000" stop-color="#e8eff9"/></linearGradient>
+<linearGradient id="steel" x1="0" y1="0" x2="0.14" y2="1"><stop offset="0.0000" stop-color="#fbfcff"/><stop offset="0.1667" stop-color="#77869c"/><stop offset="0.3333" stop-color="#ffffff"/><stop offset="0.5000" stop-color="#dfe5ee"/><stop offset="0.6667" stop-color="#68768a"/><stop offset="0.8333" stop-color="#f9fcff"/><stop offset="1.0000" stop-color="#8796ac"/></linearGradient>
+</defs>
+<g id="frente">
+<g>
+<path fill="url(#steel)" stroke="#f7faff" stroke-width="2" stroke-linejoin="round" d="M370 441 Q384 507 396 556 C406 648 430 656 565 771 C474 674 424 666 415 584 Q410 537 370 441Z"/>
+<path fill="#ffffff" d="M446 408 Q533 425 557 445 Q469 449 446 408Z"/>
+<path fill="url(#steel)" d="M400 383 C418 343 449 352 475 371 Q519 399 553 416 C471 385 437 348 400 383Z M482 344 Q521 351 579 419 Q514 359 482 344Z"/>
+<path fill="url(#steel)" d="M427 435 Q470 466 549 451 Q469 476 427 435Z"/>
+<path fill="url(#metal)" d="M412 602 Q489 500 573 483 Q482 526 412 621Z M390 479 Q417 509 472 493 Q424 520 390 479Z"/>
+</g>
+<g transform="translate(1254 0) scale(-1 1)">
+<path fill="url(#steel)" stroke="#f7faff" stroke-width="2" stroke-linejoin="round" d="M370 441 Q384 507 396 556 C406 648 430 656 565 771 C474 674 424 666 415 584 Q410 537 370 441Z"/>
+<path fill="#ffffff" d="M446 408 Q533 425 557 445 Q469 449 446 408Z"/>
+<path fill="url(#steel)" d="M400 383 C418 343 449 352 475 371 Q519 399 553 416 C471 385 437 348 400 383Z M482 344 Q521 351 579 419 Q514 359 482 344Z"/>
+<path fill="url(#steel)" d="M427 435 Q470 466 549 451 Q469 476 427 435Z"/>
+<path fill="url(#metal)" d="M412 602 Q425 579 441 568 Q423 592 412 621Z M390 479 Q417 509 472 493 Q424 520 390 479Z"/>
+</g>
+<path fill="url(#steel)" stroke="#f7faff" stroke-width="2" stroke-linejoin="round" d="M625 465 Q548 545 485 657 Q513 563 625 465Z M793 490 C670 555 528 655 548 755 C576 810 681 817 726 737 Q689 781 631 783 Q581 781 559 747 C560 676 699 560 793 490Z"/>
+<path fill="url(#steel)" d="M804 540 Q655 686 612 754 Q690 674 804 540Z"/>
+<path fill="url(#metal)" stroke="#f7faff" stroke-width="2.8" stroke-linejoin="round" d="M423 642 C321 719 413 813 461 895 C461 792 350 789 423 642Z M374 735 C259 876 449 983 527 969 Q298 903 374 735Z M845 594 C885 651 938 649 956 737 C968 809 1108 892 1005 956 Q1074 905 941 789 C908 722 952 701 845 594Z"/>
+<path fill="url(#metal)" stroke="#f7faff" stroke-width="2.8" stroke-linejoin="round" d="M741 762 C613 815 673 840 662 896 C773 842 851 826 900 876 Q913 897 807 940 C874 925 966 879 874 821 C793 766 673 899 685 809 C694 792 711 778 741 762Z M684 835 C758 882 834 692 905 695 C848 815 883 820 918 814 C976 807 923 887 1000 882 Q1058 884 1025 933 Q1081 875 986 870 C948 863 971 794 909 803 C859 811 939 716 899 690 C826 635 770 836 684 835Z"/>
+<path fill="url(#steel)" stroke="#f7faff" stroke-width="2" stroke-linejoin="round" d="M351 868 C216 881 212 996 285 1034 C228 943 318 871 351 868Z M322 898 C263 1027 442 1127 584 1113 C470 1094 301 1028 335 891Z M365 990 Q401 1043 497 1074 Q416 1028 365 990Z"/>
+<path fill="url(#metal)" stroke="#f7faff" stroke-width="2.8" stroke-linejoin="round" d="M653 979 Q531 1009 536 1067 C548 1025 711 1007 784 950 Q614 1029 653 979Z M612 1063 C727 1046 820 845 1005 987 C830 906 749 1075 612 1063Z M944 1008 C923 1057 938 1093 977 1129 Q899 1075 944 1008Z"/>
+<path fill="url(#metal)" stroke="#f7faff" stroke-width="2.8" stroke-linejoin="round" d="M257 960 C202 964 140 958 192 1078 Q203 1130 273 1177 Q196 1002 361 1089 Q181 984 258 1164 Q206 1128 193 1043 Q168 946 284 1035Z"/>
+<path fill="url(#steel)" stroke="#f7faff" stroke-width="2" stroke-linejoin="round" d="M298 1134 C431 1184 584 1033 1024 1146 C783 1151 679 1109 468 1149 Q370 1163 320 1149 Q406 1222 631 1207 Q701 1173 844 1176 Q697 1190 646 1220 C386 1232 332 1190 298 1134Z"/>
+<path d="M317 1141 C461 1176 570 1054 956 1132 M740 809 C811 743 845 682 898 693" fill="none" stroke="#fcfdff" stroke-width="4" opacity="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path fill="url(#metal)" stroke="#f7faff" stroke-width="2" stroke-linejoin="round" d="M352 310 C352 137 482 23 627 23 C772 23 902 137 902 310 C902 461 887 494 770 486 C673 483 662 466 627 465 C592 466 581 483 484 486 C367 494 352 461 352 310Z M365 310 C365 440 378 478 481 474 C576 470 597 455 627 455 C657 455 678 470 773 474 C876 478 889 440 889 310 C889 170 763 63 627 63 C491 63 365 170 365 310Z"/>
+<path d="M358 305 C361 153 486 49 627 49 C768 49 893 153 896 305" fill="none" stroke="#fff" stroke-width="3.2" opacity="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M373 300 C373 178 494 74 627 74 C760 74 881 178 881 300" fill="none" stroke="#aab3c2" stroke-width="2.3" opacity="1" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+</svg>

@@ -1,0 +1,11 @@
+# Skills instaladas localmente (não fazem parte do site)
+.agents/
+.claude/
+skills-lock.json
+
+# Vercel
+.vercel/
+
+# OS / editor
+Thumbs.db
+.DS_Store
